@@ -5,6 +5,10 @@ alias up-all="up && up-remote"
 # herdr: with no arguments, pick the target host first
 herdr() {
   if (( $# )); then
+    # remote attach defaults to local keybindings, which drops the server's custom commands
+    if (( ${argv[(I)--remote]} && ! ${argv[(I)--remote-keybindings]} )); then
+      set -- "$@" --remote-keybindings server
+    fi
     command herdr "$@"
     return
   fi
