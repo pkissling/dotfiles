@@ -89,10 +89,8 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # UNIX shell (command interpreter)
 brew "zsh"
-# Command-line interface for 1Password
-cask "1password-cli"
-# Password manager that keeps all passwords secure behind one password
-cask "1password"
+# Open source desktop password manager with encrypted vault and autofilling
+cask "bitwarden"
 # Scriptable scratchpad for developers
 cask "boop"
 # Anthropic's official Claude AI desktop app
@@ -129,7 +127,6 @@ cask "todoist-app"
 # Open-source code editor
 cask "visual-studio-code"
 cask "zed"
-mas "1Password for Safari", id: 1569813296
 mas "The Unarchiver", id: 425424353
 mas "Xcode", id: 497799835
 vscode "anthropic.claude-code"

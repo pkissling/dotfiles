@@ -20,6 +20,10 @@ brew "pulumi"
 brew "bufbuild/buf/buf", trusted: true
 # e1s is a terminal application to simply browsing and manage AWS ECS resources, with a focus on Fargate. Inspired by k9s.
 brew "keidarcy/tap/e1s", trusted: true
+# Password manager that keeps all passwords secure behind one password
+cask "1password"
+# Command-line interface for 1Password
+cask "1password-cli"
 # Managed client-based VPN service to securely access AWS resources
 cask "aws-vpn-client"
 # AI-powered notepad for meetings
