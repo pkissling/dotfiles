@@ -8,8 +8,14 @@ brew "docker"
 brew "docker-buildx"
 # Isolated development environments using Docker
 brew "docker-compose"
+# Kubernetes package manager
+brew "helm"
+# Kubernetes CLI To Manage Your Clusters In Style!
+brew "k9s"
 # Generic command-line non-JVM Apache Kafka producer and consumer
 brew "kcat"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
 # Postgres C API library
 brew "libpq", link: true
 # Message broker implementing the MQTT protocol
