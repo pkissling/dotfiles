@@ -12,6 +12,8 @@ brew "atuin"
 brew "bash"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
+# Secure and free password manager for all of your devices
+brew "bitwarden-cli"
 # Human-friendly and fast alternative to cut and (sometimes) awk
 brew "choose-rust"
 # Cross-platform make
@@ -89,8 +91,6 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # UNIX shell (command interpreter)
 brew "zsh"
-# Open source desktop password manager with encrypted vault and autofilling
-cask "bitwarden"
 # Scriptable scratchpad for developers
 cask "boop"
 # Anthropic's official Claude AI desktop app
@@ -127,6 +127,7 @@ cask "todoist-app"
 # Open-source code editor
 cask "visual-studio-code"
 cask "zed"
+mas "Bitwarden", id: 1352778147
 mas "The Unarchiver", id: 425424353
 mas "Xcode", id: 497799835
 vscode "anthropic.claude-code"
