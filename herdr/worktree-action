@@ -41,7 +41,8 @@ new() {
     # herdr resolves (or reopens) the parent workspace from the repo root
     source=(--cwd "$(jq -r '.worktree.repo_root' <<<"${ws}")")
   fi
-  read -rep "New worktree branch: " branch
+  bind 'set keyseq-timeout 50' '"\e": "\C-a\C-k\C-m"' 2>/dev/null
+  read -rep "New worktree branch (esc to cancel): " branch
   [[ -n ${branch} ]] || exit 0
   run "Creating ${branch}..." "${herdr}" worktree create "${source[@]}" --branch "${branch}" --focus
 }
@@ -52,17 +53,19 @@ discard() {
     "${herdr}" workspace close "${ws_id}" --group >/dev/null
     return
   fi
-  local path force=
+  local path force= question="Discard worktree '${label}'?"
   path=$(jq -r '.worktree.checkout_path' <<<"${ws}")
   if [[ ! -d ${path} ]]; then
+    confirm "Close workspace '${label}'?" || exit 0
     "${herdr}" workspace close "${ws_id}" >/dev/null
     return
   fi
   if [[ -n $(git -C "${path}" status --porcelain) ]]; then
     git -C "${path}" status --short
-    confirm "'${label}' has uncommitted changes. Discard them?" || exit 0
+    question="'${label}' has uncommitted changes. Discard them?"
     force=--force
   fi
+  confirm "${question}" || exit 0
   # the popup's cwd is inside the checkout being removed
   cd /
   run "Removing ${label}..." "${herdr}" worktree remove --workspace "${ws_id}" ${force}
