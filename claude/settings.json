@@ -48,7 +48,7 @@
   },
   "idleCompaction": false,
   "inputNeededNotifEnabled": true,
-  "model": "fable",
+  "model": "opus",
   "modelSettings": {
     "claude-fable-5": {
       "autoCompactWindow": 1000000
