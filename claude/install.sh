@@ -12,6 +12,9 @@ ln -sfvn "${HOME}"/dotfiles/claude/hooks "${HOME}"/.claude/hooks
 mkdir -p "${HOME}"/.claude/skills
 ln -sfvn "${HOME}"/dotfiles/agents/skills/review-notes "${HOME}"/.claude/skills/review-notes
 
+# turn on the i-have-adhd plugin for every session
+touch "${HOME}"/.claude/.i-have-adhd-always
+
 # sort settings.json
 TMP=$(mktemp)
 jq --sort-keys < "${HOME}"/dotfiles/claude/settings.json > "${TMP}"

@@ -9,16 +9,22 @@
   "editorMode": "normal",
   "enabledPlugins": {
     "cc-plugin-you-should-know@builtin": true,
+    "i-have-adhd@i-have-adhd": true,
     "mattpocock-skills@claude-plugins-official": true,
     "modern-web-guidance@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "socratic-mentor@anthropic-plugin-directory": false,
-    "ste-explain@anthropic-plugin-directory": true
+    "socratic-mentor@anthropic-plugin-directory": false
   },
   "env": {
     "CLAUDE_CODE_PLUGIN_DIRS": "~/dotfiles/claude/mods/caffeinate"
   },
   "extraKnownMarketplaces": {
+    "i-have-adhd": {
+      "source": {
+        "repo": "ayghri/i-have-adhd",
+        "source": "github"
+      }
+    },
     "ponytail": {
       "source": {
         "repo": "DietrichGebert/ponytail",
