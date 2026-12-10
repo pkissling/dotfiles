@@ -12,6 +12,7 @@
     "mattpocock-skills@claude-plugins-official": true,
     "modern-web-guidance@claude-plugins-official": true,
     "ponytail@ponytail": true,
+    "socratic-mentor@anthropic-plugin-directory": false,
     "ste-explain@anthropic-plugin-directory": true
   },
   "env": {
