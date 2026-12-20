@@ -1,9 +1,9 @@
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
 # Voice and text chat software
 cask "discord"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
 # Client for the Google Drive storage service
 cask "google-drive"
 # Free and open-source media player
