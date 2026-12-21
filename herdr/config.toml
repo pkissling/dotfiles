@@ -25,6 +25,8 @@ split_vertical = 'prefix+%'
 split_horizontal = 'prefix+"'
 new_worktree = ""
 close_workspace = ""
+previous_tab = "prefix+ctrl+p"
+open_notification_target = "prefix+ctrl+o"
 
 [[keys.command]]
 key = "prefix+shift+g"
@@ -43,7 +45,20 @@ height = "50%"
 [[keys.command]]
 key = "prefix+a"
 type = "shell"
-command = "~/dotfiles/herdr/agent-layout"
+command = "AGENT=claude ~/dotfiles/herdr/agent-layout"
+description = "agent layout with claude"
+
+[[keys.command]]
+key = "prefix+o"
+type = "shell"
+command = "AGENT=codex ~/dotfiles/herdr/agent-layout"
+description = "agent layout with codex"
+
+[[keys.command]]
+key = "prefix+p"
+type = "shell"
+command = "AGENT=pi ~/dotfiles/herdr/agent-layout"
+description = "agent layout with pi"
 
 [ui.sidebar.agents.rows_by_agent]
 claude = [

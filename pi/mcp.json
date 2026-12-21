@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "betterstack": {
+      "url": "https://mcp.betterstack.com"
+    },
+    "datadog": {
+      "url": "https://mcp.datadoghq.eu/v1/mcp",
+      "headers": {
+        "X-Datadog-MCP-Toolsets": "core,apm"
+      }
+    },
+    "ebx-dev": {
+      "url": "https://api.dev.ebx.energy/mcp"
+    },
+    "ebx-prod": {
+      "url": "https://api.ebx.energy/mcp"
+    },
+    "linear": {
+      "url": "https://mcp.linear.app/mcp"
+    },
+    "notion": {
+      "url": "https://mcp.notion.com/mcp"
+    }
+  }
+}

@@ -1,16 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Layout for the focused pane's workspace, as five tabs:
-#   claude   the existing tab, runs claude, stays focused
-#   hunk     hunk diff HEAD --watch
-#   nvim     nvim .
-#   lazygit  lazygit
-#   bash     plain shell
-#
-# Usage: agent-layout [repo-dir]
-# Invoked via the herdr keybinding in config.toml; repo-dir defaults to the
-# focused pane's cwd.
+agent=${AGENT:?Set AGENT to claude, codex or pi}
 
 # herdr runs this via `/bin/sh -lc` with the server's environment, which has no
 # mise activation; put the shims first so hunk/claude resolve.
@@ -41,8 +32,15 @@ tab_run() {
     xargs -I{} "${herdr}" pane run {} "$@"
 }
 
-"${herdr}" tab rename "${tab}" "1 · claude" >/dev/null
-"${herdr}" pane run "${pane}" claude
+if git_dir=$(git -C "${repo}" rev-parse --absolute-git-dir 2>/dev/null) && [[ -f "${git_dir}/commondir" ]]; then
+  case "${agent%% *}" in
+    pi) agent+=" --continue" ;;
+    claude) compgen -G "${HOME}/.claude/projects/${repo//[^a-zA-Z0-9]/-}/*.jsonl" >/dev/null && agent+=" --continue" ;;
+    codex) grep -rqsF "\"cwd\":\"${repo}\"" ~/.codex/sessions && agent="codex resume --last${agent#codex}" ;;
+  esac
+fi
+"${herdr}" tab rename "${tab}" "1 · ${agent%% *}" >/dev/null
+"${herdr}" pane run "${pane}" "${agent}"
 
 tab_run "2 · hunk" "hunk diff HEAD --watch || echo 'No git repo available'"
 tab_run "3 · nvim" nvim .

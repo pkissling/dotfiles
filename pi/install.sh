@@ -1,0 +1,26 @@
+#!/bin/bash
+set -eu
+
+src="$HOME/dotfiles/pi"
+dest="$HOME/.pi/agent"
+mkdir -p "$dest/extensions" "$dest/prompts"
+
+settings="$src/settings.json"
+if [[ ! -e "$settings" && -f "$dest/settings.json" ]]; then
+  cp "$dest/settings.json" "$settings"
+fi
+tmp=$(mktemp "$dest/settings.XXXXXX")
+touch "$settings"
+jq -s 'add' "$src/defaults.json" "$settings" > "$tmp"
+mv "$tmp" "$settings"
+ln -sfn "$settings" "$dest/settings.json"
+ln -sfn "$HOME/.agents/AGENTS.md" "$dest/AGENTS.md"
+for file in "$src"/prompts/*.md "$src"/extensions/*.ts; do
+  ln -sfn "$file" "$dest/${file#"$src/"}"
+done
+
+if [[ $(cat "$HOME/dotfiles/.profile") == work ]]; then
+  ln -sfn "$src/mcp.json" "$dest/mcp.json"
+fi
+
+bash "$src/install-extensions.sh"

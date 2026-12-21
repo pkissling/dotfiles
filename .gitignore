@@ -3,3 +3,4 @@ brew/Brewfile.*.lock.json
 nvim/lazy-lock.json
 agents/AGENTS.local.md
 claude/mods/*/.claude-plugin/types/
+pi/settings.json

@@ -31,11 +31,13 @@ $ tree dotfiles
 ├── gnupg
 │   └── # https://gnupg.org - Encryption and signing tools
 ├── hunk
-│   └── # https://github.com/modem-dev/hunk - Terminal diff viewer for code review
+│   └── # https://github.com/modem-dev/hunk - Live diff review in Herdr with the hunk-review skill
 ├── mise
 │   └── # https://mise.jdx.dev - Runtime version manager
 ├── nvim
 │   └── # https://neovim.io - Modern Vim editor
+├── pi
+│   └── # https://pi.dev - Extensible terminal coding agent configured for Codex and Claude
 ├── ssh
 │   └── # - Secure shell configuration
 ├── starship
