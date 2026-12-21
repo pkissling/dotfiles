@@ -9,15 +9,9 @@ config=$(mktemp "$dest/config.toml.XXXXXX")
 trap 'rm -f "$config"' EXIT
 cat "$src/config.toml" > "$config"
 
-case $(<"$HOME/dotfiles/.profile") in
-    work) root="$HOME/Work/git" ;;
-    private) root="$HOME/Coding" ;;
-    *) echo "Unknown dotfiles profile" >&2; exit 1 ;;
-esac
-
 printf '\n[projects]\n' >> "$config"
-if [[ -d "$root" ]]; then
-    root=$(cd -P "$root" && pwd)
+if [[ -d "$PROJECTS_DIR" ]]; then
+    root=$(cd -P "$PROJECTS_DIR" && pwd)
     find "$root" -name .git -prune -print0 | LC_ALL=C sort -z |
         while IFS= read -r -d '' marker; do
             repo=${marker%/.git}
