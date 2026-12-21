@@ -1,3 +1,4 @@
+export PROJECTS_DIR="$HOME/Work/git/ebxenergy"
 export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE="/var/run/docker.sock"
 export JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=1
