@@ -7,6 +7,7 @@ subtext0 = "#a5afc0"
 overlay1 = "#a5afc0"
 
 [ui]
+prompt_new_workspace_name = true
 window_title = "herdr {hostname}"
 tab_bar_right = [
   { type = "hostname" },
@@ -23,10 +24,18 @@ delivery = "terminal"
 [keys]
 split_vertical = 'prefix+%'
 split_horizontal = 'prefix+"'
+new_workspace = ""
 new_worktree = ""
 close_workspace = ""
 previous_tab = "prefix+ctrl+p"
 open_notification_target = "prefix+ctrl+o"
+
+[[keys.command]]
+key = "prefix+shift+n"
+type = "popup"
+command = "zsh -f ~/dotfiles/herdr/new-workspace"
+description = "new workspace in profile directory"
+height = 8
 
 [[keys.command]]
 key = "prefix+shift+g"

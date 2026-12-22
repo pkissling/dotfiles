@@ -1,0 +1,13 @@
+[[ -n $PROJECTS_DIR ]] || source ~/.zshrc_profile_specific
+
+KEYTIMEOUT=5
+bindkey -e
+cancel() { exit 0; }
+zle -N cancel
+bindkey '^[' cancel
+name=""
+vared -p "Space name [${PROJECTS_DIR:t}] (Esc to cancel): " name || exit 0
+
+args=()
+[[ -n $name ]] && args=(--label "$name")
+"${HERDR_BIN_PATH:-herdr}" workspace create --cwd "${PROJECTS_DIR:?}" --focus "${args[@]}"
