@@ -4,8 +4,8 @@ import { stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { promisify } from "node:util";
-import { isEditToolResult, isToolCallEventType, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { promisify, stripVTControlCharacters } from "node:util";
+import { CustomEditor, isEditToolResult, isToolCallEventType, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { hyperlink, sliceByColumn, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 
 const exec = promisify(execFile);
@@ -130,6 +130,7 @@ export default function (pi: ExtensionAPI) {
       let worktree = "";
       let zedUrl = "";
       let status = "", pr = "", ci = "", branchUrl = "", actionsUrl = "";
+      let monitorStart = 0, monitorEnd = 0;
       let controller = new AbortController();
       const run = (cmd: string, ...args: string[]) => exec(cmd, args, { cwd, timeout: 10000, signal: controller.signal })
         .then(({ stdout }) => stdout.trim()).catch(() => undefined);
@@ -202,6 +203,13 @@ export default function (pi: ExtensionAPI) {
           controller.abort();
         },
         invalidate() {},
+        handleMouse(event) {
+          if (event.button !== "left" || event.x < monitorStart || event.x >= monitorEnd) return;
+          const editor = tui.getFocusedComponent();
+          if (!(editor instanceof CustomEditor)) return;
+          if (event.type === "click") editor.onExtensionShortcut?.("\x1b[1;2B");
+          return { handled: true };
+        },
         render(width) {
           const model = `${text(`󰚩 ${ctx.model?.id ?? "no model"}`)} ${pi.getThinkingLevel()}`;
           const branch = data.getGitBranch();
@@ -218,13 +226,18 @@ export default function (pi: ExtensionAPI) {
           const repo = visibleWidth(folder) > 20 && words.length > 1
             ? words.map(word => [...word][0]).join("") : shortName(folder, 20);
           const dir = text(` ${repo}`) + (worktree ? ` 󰙅 ${shortName(worktree, 23)}` : "");
+          const background = data.getExtensionStatuses().get("background-tasks") ?? "";
+          const running = stripVTControlCharacters(background).match(/\b(\d+) running\b/)?.[1];
           const fields = {
-            model, dir, branch: branch ? text(` ${shortName(branch, 23)}`) : "", pr,
+            model, bg: text(running ? `${running} monitor${running === "1" ? "" : "s"}` : "no monitors"),
+            dir, branch: branch ? text(` ${shortName(branch, 23)}`) : "", pr,
             context: `${bar} ${text(context)}`,
             lines: added || removed ? `${green(`+${added}`)} ${red(`-${removed}`)}` : "",
             ci: ci ? `${actionsUrl ? link(text(ciIcon), actionsUrl) : text(ciIcon)} ${ci}` : "",
             zed: zedUrl ? link(text("Open in Zed"), zedUrl) : "",
           };
+          monitorStart = visibleWidth(`${model} ${sep}`);
+          monitorEnd = monitorStart + visibleWidth(fields.bg);
           const line = () => Object.values(fields).filter(Boolean).join(` ${sep}`);
           const flags = status ? ` ${status}` : "";
           const available = width - visibleWidth(flags);
