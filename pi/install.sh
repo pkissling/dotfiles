@@ -15,7 +15,7 @@ jq -s 'add' "$src/defaults.json" "$settings" > "$tmp"
 mv "$tmp" "$settings"
 ln -sfn "$settings" "$dest/settings.json"
 ln -sfn "$HOME/.agents/AGENTS.md" "$dest/AGENTS.md"
-for file in "$src"/prompts/*.md "$src"/extensions/*.ts; do
+for file in "$src"/APPEND_SYSTEM.md "$src"/prompts/*.md "$src"/extensions/*.ts; do
   ln -sfn "$file" "$dest/${file#"$src/"}"
 done
 
