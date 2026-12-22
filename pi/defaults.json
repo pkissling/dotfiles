@@ -1,4 +1,6 @@
 {
+  "shellPath": "/bin/zsh",
+  "shellCommandPrefix": "source ~/.zshrc",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.3-astra"
 }
