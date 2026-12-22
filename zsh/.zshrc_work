@@ -80,7 +80,9 @@ refreshBalservCodeArtifactTokens() {
     export UV_PUBLISH_URL=https://${UV_INDEX_INTERNAL_USERNAME}:${UV_INDEX_INTERNAL_PASSWORD}@balserv-${BALSERV_DEPLOY_ACCOUNT_ID}.d.codeartifact.${region}.amazonaws.com/pypi/balserv/
 }
 
-alias awslogin="aws sso login --sso-session ebx"
+function awslogin {
+    aws sso login --sso-session ebx "$@"
+}
 
 assumeProfile() {
     # The AWS CLI names the token cache file after the SHA1 of the sso-session name.
@@ -90,7 +92,7 @@ assumeProfile() {
 }
 
 for profile in ${(f)"$(sed -n 's/^\[profile \(ebx-.*\)\]$/\1/p' ~/.aws/config 2>/dev/null)"}; do
-    alias "assume-${profile#ebx-}=assumeProfile ${profile}"
+    functions[assume-${profile#ebx-}]="assumeProfile ${(q)profile}"
 done
 unset profile
 
