@@ -23,4 +23,11 @@ if [[ $(cat "$HOME/dotfiles/.profile") == work ]]; then
   ln -sfn "$src/mcp.json" "$dest/mcp.json"
 fi
 
-bash "$src/install-extensions.sh"
+while IFS= read -r package || [[ -n "$package" ]]; do
+  [[ -n "$package" ]] || continue
+  pi install "$package" </dev/null
+done < "$src/packages.txt"
+
+if ! herdr integration status | grep -q '^pi: current'; then
+  herdr integration install pi
+fi
