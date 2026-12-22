@@ -2,3 +2,4 @@ npm:claude-code-pi
 npm:@dietrichgebert/ponytail
 npm:pi-fetch
 npm:pi-background-tasks
+npm:@fitchmultz/pi-stash
