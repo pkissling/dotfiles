@@ -68,7 +68,7 @@ export function gitSegments(pi: ExtensionAPI) {
 
   return (cwd: string, data: BranchSource, requestRender: () => void) => {
     let folder = clean(basename(cwd) || cwd);
-    let worktree = "", repoUrl = "";
+    let worktree = "", repoUrl = "", branchIcon = icons.branch;
     let status = "", lines = "", pr = "", ci = "", branchUrl = "", actionsUrl = "";
     let controller = new AbortController();
     const run = (cmd: string, ...args: string[]) => exec(cmd, args, { cwd, timeout: 10000, signal: controller.signal })
@@ -97,7 +97,10 @@ export function gitSegments(pi: ExtensionAPI) {
       if (common && dirname(common) !== root) {
         folder = clean(basename(dirname(common)));
         const id = ticket(basename(root));
-        worktree = id && id === ticket(branch ?? "") ? "" : clean(relative(dirname(root), cwd));
+        worktree = clean(relative(dirname(root), cwd));
+        const matchesBranch = worktree === branch || (id && id === ticket(branch ?? ""));
+        branchIcon = matchesBranch ? icons.worktree : icons.branch;
+        if (matchesBranch) worktree = "";
       }
       requestRender();
       if (!branch || branch === "detached") return;
@@ -147,7 +150,7 @@ export function gitSegments(pi: ExtensionAPI) {
       },
       branch(room = 23 + branchIconWidth) {
         const branch = data.getGitBranch();
-        return branch ? text(`${icons.branch} ${shortName(branch, room - branchIconWidth)}`) : "";
+        return branch ? text(`${branchIcon} ${shortName(branch, room - branchIconWidth)}`) : "";
       },
       linkDir: (label: string) => repoUrl ? link(label, repoUrl) : label,
       linkBranch: (label: string) => branchUrl ? link(label, branchUrl) : label,
