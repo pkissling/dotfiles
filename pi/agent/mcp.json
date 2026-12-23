@@ -1,5 +1,23 @@
 {
   "mcpServers": {
+    "aws": {
+      "command": "uvx",
+      "args": [
+        "mcp-proxy-for-aws-cli@latest",
+        "https://aws-mcp.eu-central-1.api.aws/mcp",
+        "--skip-auth",
+        "--profile",
+        "ebx-dev",
+        "ebx-deploy",
+        "ebx-prod-readonly",
+        "--metadata",
+        "AWS_REGION=eu-central-1"
+      ],
+      "toolExposure": {
+        "aws___get_presigned_url": "hidden"
+      },
+      "description": "AWS docs, skills and account queries via run_script (aws_profile: ebx-dev, ebx-deploy, ebx-prod-readonly). ebx-dev and ebx-deploy are admin: call only read operations (describe, list, get), never create, change or delete"
+    },
     "slack": {
       "url": "https://mcp.slack.com/mcp",
       "oauth": {
