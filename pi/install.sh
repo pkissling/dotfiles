@@ -11,6 +11,7 @@ fi
 
 mkdir -p "$dest"
 ln -sfn "$PWD/agent" "$dest/agent"
+ln -sfn "$PWD/web-search.json" "$dest/web-search.json"
 
 [[ -e agent/settings.json ]] || cp defaults.json agent/settings.json
 
