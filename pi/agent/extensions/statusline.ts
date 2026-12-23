@@ -48,7 +48,6 @@ export default function (pi: ExtensionAPI) {
             context: context.full,
             lines: git.lines(),
             ci: git.ci(),
-            zed: git.zed(),
           };
           const line = () => Object.values(fields).filter(Boolean).join(separator);
           const flags = git.flags();
@@ -61,7 +60,7 @@ export default function (pi: ExtensionAPI) {
             fields[key] = key === "branch" ? git.branch(room) : truncateToWidth(fields[key], room, "…");
           }
           if (visibleWidth(line()) > available) fields.ci = truncateToWidth(fields.ci, visibleWidth(icons.ci) + 2, "");
-          for (const key of ["lines", "zed", "pr", "subagents"] as const) {
+          for (const key of ["lines", "pr", "subagents"] as const) {
             if (visibleWidth(line()) <= available) break;
             fields[key] = "";
           }

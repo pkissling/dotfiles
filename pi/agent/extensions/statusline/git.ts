@@ -1,7 +1,6 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
-import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { visibleWidth } from "@earendil-works/pi-tui";
@@ -69,7 +68,7 @@ export function gitSegments(pi: ExtensionAPI) {
 
   return (cwd: string, data: BranchSource, requestRender: () => void) => {
     let folder = clean(basename(cwd) || cwd);
-    let worktree = "", zedUrl = "", repoUrl = "";
+    let worktree = "", repoUrl = "";
     let status = "", lines = "", pr = "", ci = "", branchUrl = "", actionsUrl = "";
     let controller = new AbortController();
     const run = (cmd: string, ...args: string[]) => exec(cmd, args, { cwd, timeout: 10000, signal: controller.signal })
@@ -94,7 +93,6 @@ export function gitSegments(pi: ExtensionAPI) {
       refreshStatus?.();
       const [root, common] = (await paths ?? "").split("\n");
       if (signal.aborted) return;
-      zedUrl = `zed://file${pathToFileURL(root || cwd).pathname}`;
       const branch = data.getGitBranch();
       if (common && dirname(common) !== root) {
         folder = clean(basename(dirname(common)));
@@ -157,7 +155,6 @@ export function gitSegments(pi: ExtensionAPI) {
       lines: () => lines,
       pr: () => pr,
       ci: () => ci ? `${actionsUrl ? link(text(icons.ci), actionsUrl) : text(icons.ci)} ${ci}` : "",
-      zed: () => zedUrl ? link(text(`${icons.open} Zed`), zedUrl) : "",
       dispose() {
         refreshStatus = undefined;
         unsubscribe();
