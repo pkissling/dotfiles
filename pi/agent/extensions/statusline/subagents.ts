@@ -35,7 +35,7 @@ export function subagentsSegment(pi: ExtensionAPI) {
     const timer = setInterval(poll, 60000);
 
     return {
-      render: () => text(`${active || "no"} subagent${active === 1 ? "" : "s"}`),
+      render: () => active ? text(`${active} subagent${active === 1 ? "" : "s"}`) : "",
       dispose() {
         refresh = undefined;
         clearTimeout(pending);

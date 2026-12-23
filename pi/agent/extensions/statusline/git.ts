@@ -68,7 +68,7 @@ export function gitSegments(pi: ExtensionAPI) {
 
   return (cwd: string, data: BranchSource, requestRender: () => void) => {
     let folder = clean(basename(cwd) || cwd);
-    let worktree = "", zedUrl = "";
+    let worktree = "", zedUrl = "", repoUrl = "";
     let status = "", pr = "", ci = "", branchUrl = "", actionsUrl = "";
     let controller = new AbortController();
     const run = (cmd: string, ...args: string[]) => exec(cmd, args, { cwd, timeout: 10000, signal: controller.signal })
@@ -103,6 +103,7 @@ export function gitSegments(pi: ExtensionAPI) {
         "--jq", ".data.repository | [.url, .ref.name] | @tsv").then(output => {
         if (signal.aborted) return;
         const [repo, remote] = output?.split("\t") ?? [];
+        repoUrl = repo || repoUrl;
         branchUrl = repo && remote === branch ? `${repo}/tree/${branch.split("/").map(encodeURIComponent).join("/")}` : "";
         actionsUrl = repo ? `${repo}/actions?query=${encodeURIComponent(`branch:${branch}`)}` : "";
         requestRender();
@@ -145,11 +146,12 @@ export function gitSegments(pi: ExtensionAPI) {
         const branch = data.getGitBranch();
         return branch ? text(`${icons.branch} ${shortName(branch, room - branchIconWidth)}`) : "";
       },
+      linkDir: (label: string) => repoUrl ? link(label, repoUrl) : label,
       linkBranch: (label: string) => branchUrl ? link(label, branchUrl) : label,
       flags: () => status ? ` ${status}` : "",
       pr: () => pr,
       ci: () => ci ? `${actionsUrl ? link(text(icons.ci), actionsUrl) : text(icons.ci)} ${ci}` : "",
-      zed: () => zedUrl ? link(text("Open in Zed"), zedUrl) : "",
+      zed: () => zedUrl ? link(text(`${icons.open} Zed`), zedUrl) : "",
       dispose() {
         refreshStatus = undefined;
         unsubscribe();

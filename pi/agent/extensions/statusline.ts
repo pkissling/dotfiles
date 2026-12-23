@@ -67,6 +67,7 @@ export default function (pi: ExtensionAPI) {
             if (visibleWidth(line()) <= available) break;
             fields[key] = "";
           }
+          fields.dir = git.linkDir(fields.dir);
           fields.branch = git.linkBranch(fields.branch) + flags;
 
           areas = [];
