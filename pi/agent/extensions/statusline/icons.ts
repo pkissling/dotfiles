@@ -5,4 +5,5 @@ export const icons = {
   branch: "\ue0a0",
   pr: "\uf407",
   ci: "\uf408",
+  stash: "\uf187",
 };

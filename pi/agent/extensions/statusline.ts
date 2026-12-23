@@ -1,3 +1,4 @@
+import { stripVTControlCharacters } from "node:util";
 import { CustomEditor, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 import { contextSegment } from "./statusline/context.ts";
@@ -38,10 +39,12 @@ export default function (pi: ExtensionAPI) {
         },
         render(width) {
           const context = contextSegment(ctx);
+          const stash = stripVTControlCharacters(data.getExtensionStatuses().get("pi-stash") ?? "");
           const fields = {
             model: `${text(`${icons.model} ${ctx.model?.id ?? "no model"}`)} ${pi.getThinkingLevel()}`,
             monitors: monitorsSegment(data.getExtensionStatuses().get("background-tasks")),
             subagents: subagents.render(),
+            stash: stash && text(stash.replace("📦", icons.stash).replace(/\bdrafts?\b/, "stashed")),
             dir: git.dir(),
             branch: git.branch(),
             pr: git.pr(),
