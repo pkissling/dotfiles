@@ -81,3 +81,7 @@ rows = [
   ["state_icon", "workspace"],
   [{ token = "branch", fg = "#a5afc0", dim = false }, { token = "git_status", dim = false }],
 ]
+
+[session]
+# Spaces out pi starts, which fail on the shared MCP auth lock: earendil-works/pi#10901
+startup_per_agent_delay_ms = 1000
