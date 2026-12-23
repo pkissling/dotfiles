@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { visibleWidth } from "@earendil-works/pi-tui";
 import { icons } from "./icons.ts";
+import { linesSegment } from "./lines.ts";
 import { green, link, red, shortName, text, yellow } from "./style.ts";
 
 const exec = promisify(execFile);
@@ -69,7 +70,7 @@ export function gitSegments(pi: ExtensionAPI) {
   return (cwd: string, data: BranchSource, requestRender: () => void) => {
     let folder = clean(basename(cwd) || cwd);
     let worktree = "", zedUrl = "", repoUrl = "";
-    let status = "", pr = "", ci = "", branchUrl = "", actionsUrl = "";
+    let status = "", lines = "", pr = "", ci = "", branchUrl = "", actionsUrl = "";
     let controller = new AbortController();
     const run = (cmd: string, ...args: string[]) => exec(cmd, args, { cwd, timeout: 10000, signal: controller.signal })
       .then(({ stdout }) => stdout.trim()).catch(() => undefined);
@@ -81,6 +82,10 @@ export function gitSegments(pi: ExtensionAPI) {
       const changes = await run("git", "--no-optional-locks", "status", "--porcelain=v2", "--branch");
       if (signal.aborted) return;
       status = gitStatus(changes ?? "");
+      const base = changes?.includes("# branch.oid (initial)") ? "--cached" : "HEAD";
+      const diff = await run("git", "diff", "--no-ext-diff", "--no-textconv", "--numstat", base, "--");
+      if (signal.aborted) return;
+      lines = linesSegment(diff);
       requestRender();
     };
 
@@ -130,7 +135,7 @@ export function gitSegments(pi: ExtensionAPI) {
     const unsubscribe = data.onBranchChange(() => {
       controller.abort();
       controller = new AbortController();
-      status = pr = ci = branchUrl = actionsUrl = "";
+      status = lines = pr = ci = branchUrl = actionsUrl = "";
       requestRender();
       void refresh();
     });
@@ -149,6 +154,7 @@ export function gitSegments(pi: ExtensionAPI) {
       linkDir: (label: string) => repoUrl ? link(label, repoUrl) : label,
       linkBranch: (label: string) => branchUrl ? link(label, branchUrl) : label,
       flags: () => status ? ` ${status}` : "",
+      lines: () => lines,
       pr: () => pr,
       ci: () => ci ? `${actionsUrl ? link(text(icons.ci), actionsUrl) : text(icons.ci)} ${ci}` : "",
       zed: () => zedUrl ? link(text(`${icons.open} Zed`), zedUrl) : "",

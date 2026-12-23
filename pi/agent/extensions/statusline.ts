@@ -3,7 +3,6 @@ import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 import { contextSegment } from "./statusline/context.ts";
 import { gitSegments } from "./statusline/git.ts";
 import { icons } from "./statusline/icons.ts";
-import { linesSegment } from "./statusline/lines.ts";
 import { monitorsSegment, openMonitors } from "./statusline/monitors.ts";
 import { blue, text } from "./statusline/style.ts";
 import { openSubagents, subagentsSegment } from "./statusline/subagents.ts";
@@ -12,7 +11,6 @@ const separator = ` ${blue("»")} `;
 const clicks: Record<string, (editor: CustomEditor) => void> = { monitors: openMonitors, subagents: openSubagents };
 
 export default function (pi: ExtensionAPI) {
-  const lines = linesSegment(pi);
   const mountGit = gitSegments(pi);
   const mountSubagents = subagentsSegment(pi);
 
@@ -48,7 +46,7 @@ export default function (pi: ExtensionAPI) {
             branch: git.branch(),
             pr: git.pr(),
             context: context.full,
-            lines: lines(),
+            lines: git.lines(),
             ci: git.ci(),
             zed: git.zed(),
           };
