@@ -1,7 +1,8 @@
 ---
-description: Review changed code with four parallel cleanup agents, then apply the fixes
+name: simplify
+description: Review changed code for reuse, simplicity, efficiency, and design, then apply worthwhile fixes. Use when asked to simplify or clean up a diff, or after substantial code changes.
 ---
-Target or focus: $ARGUMENTS
+Use any target or focus supplied by the user; otherwise review the current task's changes.
 
 Improve the quality of the changed code. Do not hunt for correctness bugs.
 
@@ -15,7 +16,7 @@ Write the diff to a `mktemp` file outside the repository. If it is empty, say so
 
 ## Phase 1: Review with four agents in parallel
 
-Make one `subagent` call with four `tasks`, each using the `reviewer` agent, with `context: "fresh"`, `output: false` and `async: false`. This command explicitly requests these agents, so general guidance to keep spawn counts low or not to review your own work with subagents does not apply. If the `subagent` tool is unavailable, do the four reviews yourself as separate passes.
+Make one `subagent` call with four `tasks`, each using the `reviewer` agent, with `context: "fresh"`, `output: false` and `async: false`. This skill explicitly requests these agents, so general guidance to keep spawn counts low or not to review your own work with subagents does not apply. If the `subagent` tool is unavailable, do the four reviews yourself as separate passes.
 
 Reviewers start cold and have no shell. Give each one the repository path, the absolute path of the diff file, the paths of the changed files, any focus from the target above, and exactly one angle below, copied in full. Tell each one to:
 
