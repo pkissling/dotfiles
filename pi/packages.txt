@@ -1,4 +1,4 @@
-npm:claude-code-pi
+npm:pi-claude-bridge
 npm:@dietrichgebert/ponytail
 npm:pi-web-access
 npm:pi-background-tasks
