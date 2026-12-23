@@ -1,33 +1,23 @@
 #!/bin/bash
 set -eu
 
-src="$HOME/dotfiles/pi"
-dest="$HOME/.pi/agent"
-mkdir -p "$dest/extensions/subagent" "$dest/prompts"
+cd "$HOME/dotfiles/pi"
+dest="$HOME/.pi"
 
-settings="$src/settings.json"
-if [[ ! -e "$settings" && -f "$dest/settings.json" ]]; then
-  cp "$dest/settings.json" "$settings"
+if [[ -d "$dest/agent" && ! -L "$dest/agent" ]]; then
+  echo "$dest/agent is a real directory: move its contents into $PWD/agent first" >&2
+  exit 1
 fi
-tmp=$(mktemp "$dest/settings.XXXXXX")
-touch "$settings"
-jq -s 'add' "$src/defaults.json" "$settings" > "$tmp"
-mv "$tmp" "$settings"
-ln -sfn "$settings" "$dest/settings.json"
-ln -sfn "$HOME/.agents/AGENTS.md" "$dest/AGENTS.md"
-ln -sfn "$src/subagents.json" "$dest/extensions/subagent/config.json"
-for file in "$src"/APPEND_SYSTEM.md "$src"/prompts/*.md "$src"/extensions/*.ts; do
-  ln -sfn "$file" "$dest/${file#"$src/"}"
-done
 
-if [[ $(cat "$HOME/dotfiles/.profile") == work ]]; then
-  ln -sfn "$src/mcp.json" "$dest/mcp.json"
-fi
+mkdir -p "$dest"
+ln -sfn "$PWD/agent" "$dest/agent"
+
+[[ -e agent/settings.json ]] || cp defaults.json agent/settings.json
 
 while IFS= read -r package || [[ -n "$package" ]]; do
   [[ -n "$package" ]] || continue
   pi install "$package" </dev/null
-done < "$src/packages.txt"
+done < packages.txt
 
 pi update --extensions </dev/null
 
