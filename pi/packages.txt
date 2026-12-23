@@ -5,3 +5,4 @@ npm:pi-background-tasks
 npm:@fitchmultz/pi-stash
 npm:pi-subagents
 npm:pi-schedule
+npm:pi-seamless-copy
