@@ -4,3 +4,4 @@ npm:pi-web-access
 npm:pi-background-tasks
 npm:@fitchmultz/pi-stash
 npm:pi-subagents
+npm:pi-schedule
