@@ -1,7 +1,6 @@
 /agent/*
 !/agent/AGENTS.md
 !/agent/APPEND_SYSTEM.md
-!/agent/mcp.json
 !/agent/extensions/
 !/agent/skills/
 /agent/extensions/herdr-agent-state.ts
