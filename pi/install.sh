@@ -4,11 +4,6 @@ set -eu
 cd "$HOME/dotfiles/pi"
 dest="$HOME/.pi"
 
-if [[ -d "$dest/agent" && ! -L "$dest/agent" ]]; then
-  echo "$dest/agent is a real directory: move its contents into $PWD/agent first" >&2
-  exit 1
-fi
-
 mkdir -p "$dest"
 ln -sfn "$PWD/agent" "$dest/agent"
 ln -sfn "$PWD/web-search.json" "$dest/web-search.json"
