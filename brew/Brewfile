@@ -65,7 +65,6 @@ brew "neovim"
 brew "p11-kit"
 # PAM module for reattaching to the user's GUI (Aqua) session
 brew "pam-reattach"
-brew "pi-coding-agent"
 # Pinentry for GPG on Mac
 brew "pinentry-mac"
 # Search tool like grep and The Silver Searcher

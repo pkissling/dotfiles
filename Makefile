@@ -74,7 +74,7 @@ nvim: bootstrap brew
 	@./nvim/install.sh
 
 .PHONY: pi
-pi: bootstrap brew agents hunk
+pi: bootstrap mise agents hunk
 	@chmod +x pi/install.sh
 	@./pi/install.sh
 
