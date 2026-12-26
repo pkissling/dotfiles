@@ -21,6 +21,11 @@
 * When a change is observable through an API, test it through that API: real requests against the full stack (routing, auth, validation, error mapping, real database), mocking only external services and auth.
   Prefer this over service- or repository-level tests, which skip the layers where bugs actually surface and are clumsier to set up. Drop to a lower-level test only for logic the API cannot reach or to cover edge cases that would be impractical over HTTP.
 
+## Backups
+
+* On `home-server`, do not keep extra backups or rollback copies of anything under `~/docker`. It is synced to the NAS every night at 04:00, and the NAS keeps nightly snapshots for about two months, so older states can be recovered.
+  Delete replaced data once the change is verified. Only changes since the last 04:00 run and files outside `~/docker` are not covered.
+
 ## Machine-local
 
 @~/.agents/AGENTS.local.md
