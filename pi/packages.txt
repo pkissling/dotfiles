@@ -7,3 +7,4 @@ npm:pi-subagents
 npm:pi-schedule
 npm:pi-seamless-copy
 npm:pi-ask-user
+npm:pi-lens

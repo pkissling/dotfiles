@@ -5,10 +5,11 @@ cd "$HOME/dotfiles/pi"
 dest="$HOME/.pi"
 profile=$(cat "$HOME/dotfiles/.profile" 2>/dev/null || echo private)
 
-mkdir -p "$dest"
+mkdir -p "$dest" "$HOME/.pi-lens"
 ln -sfn "$PWD/agent" "$dest/agent"
 ln -sfn "$PWD/mcp_$profile.json" agent/mcp.json
 ln -sfn "$PWD/web-search.json" "$dest/web-search.json"
+ln -sfn "$PWD/pi-lens.json" "$HOME/.pi-lens/config.json"
 
 if [[ ! -e agent/settings.json ]]; then
   if [[ -x /bin/zsh ]]; then
