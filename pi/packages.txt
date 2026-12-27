@@ -6,3 +6,4 @@ npm:@fitchmultz/pi-stash
 npm:pi-subagents
 npm:pi-schedule
 npm:pi-seamless-copy
+npm:pi-ask-user
