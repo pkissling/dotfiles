@@ -6,7 +6,7 @@ names=(localhost home-server diskstation)
 bar=████████████████████░░░░░░░░░░░░░░░░░░░░
 
 reachable() { ssh -o BatchMode=yes -o ConnectTimeout=3 "$1" true || { echo skipped; exit 0; }; }
-localhost() { cd ~/dotfiles && git pull --rebase origin master && make; }
+localhost() { cd ~/dotfiles && git pull --rebase origin main && make; }
 # `up` is an alias there, hence the interactive shell; -tt makes ctrl-c stop the remote run too
 home-server() { reachable home-server; ssh -tt home-server 'zsh -ic up'; }
 # DSM has no `up`: it is deployed from here
