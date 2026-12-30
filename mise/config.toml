@@ -2,6 +2,7 @@
 aws-cli = ["latest"]
 aws-cdk = ["2.1135"]
 bun = ["latest"]
+claude = ["latest"]
 deno = ["latest"]
 herdr = ["latest"]
 java = ["latest"]

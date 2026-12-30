@@ -52,23 +52,10 @@ description = "close workspace / discard worktree"
 height = "50%"
 
 [[keys.command]]
-key = "prefix+a"
-type = "shell"
-command = "AGENT=claude ~/dotfiles/herdr/agent-layout"
-description = "agent layout with claude"
-
-[[keys.command]]
 key = "prefix+p"
 type = "shell"
-command = "AGENT=pi ~/dotfiles/herdr/agent-layout"
+command = "~/dotfiles/herdr/agent-layout"
 description = "agent layout with pi"
-
-[ui.sidebar.agents.rows_by_agent]
-claude = [
-  ["state_icon", "workspace", "tab"],
-  [{ token = "terminal_title_stripped", fg = "#c0c8d6", dim = false }],
-  [{ token = "agent", fg = "#a5afc0", dim = false }],
-]
 
 [ui.sidebar.spaces]
 rows = [

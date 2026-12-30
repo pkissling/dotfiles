@@ -18,8 +18,6 @@ $ tree dotfiles
 │   └── # https://atuin.sh - Powerful shell history manager
 ├── brew
 │   └── # https://brew.sh/ - macOS package manager
-├── claude
-│   └── # https://claude.ai - AI-powered coding agent by Anthropic
 ├── eza
 │   └── # https://github.com/ogham/exa - Modern replacement for ls
 ├── ghostty

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-agent=${AGENT:?Set AGENT to claude or pi}
+agent=pi
 
 # Always talk to the server through the client binary it was started from
 # (herdr exports HERDR_BIN_PATH to custom commands). The `herdr` on PATH may
@@ -29,12 +29,9 @@ tab_run() {
 }
 
 if git_dir=$(git -C "${repo}" rev-parse --absolute-git-dir 2>/dev/null) && [[ -f "${git_dir}/commondir" ]]; then
-  case "${agent%% *}" in
-    pi) agent+=" --continue" ;;
-    claude) compgen -G "${HOME}/.claude/projects/${repo//[^a-zA-Z0-9]/-}/*.jsonl" >/dev/null && agent+=" --continue" ;;
-  esac
+  agent+=" --continue"
 fi
-"${herdr}" tab rename "${tab}" "1 · ${agent%% *}" >/dev/null
+"${herdr}" tab rename "${tab}" "1 · pi" >/dev/null
 "${herdr}" pane run "${pane}" "${agent}"
 
 tab_run "2 · tuicr" "tuicr -w || tuicr"
