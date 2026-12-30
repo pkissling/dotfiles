@@ -68,7 +68,7 @@ alias g="git"
 alias json="pbpaste | jq '.'"
 alias l="ls -la"
 alias ls="eza"
-alias up="cd ${HOME}/dotfiles && git pull --rebase origin master && make"
+alias up="${HOME}/dotfiles/zsh/up.sh"
 
 # source usage specific configuration
 source ~/.zshrc_profile_specific
