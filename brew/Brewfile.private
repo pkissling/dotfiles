@@ -19,3 +19,4 @@ cask "protonvpn"
 # Native desktop client for WhatsApp
 cask "whatsapp"
 mas "Numbers", id: 409203825
+vscode "frenck.spook"
