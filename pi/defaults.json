@@ -1,6 +1,0 @@
-{
-  "shellPath": "/bin/zsh",
-  "shellCommandPrefix": "source ~/.zshrc",
-  "defaultProvider": "claude-bridge",
-  "defaultModel": "claude-opus-5-6"
-}

@@ -3,5 +3,6 @@
 !/agent/APPEND_SYSTEM.md
 !/agent/ask-user.json
 !/agent/extensions/
+!/agent/settings.json
 !/agent/skills/
 /agent/extensions/herdr-agent-state.ts
