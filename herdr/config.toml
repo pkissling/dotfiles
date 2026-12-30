@@ -58,12 +58,6 @@ command = "AGENT=claude ~/dotfiles/herdr/agent-layout"
 description = "agent layout with claude"
 
 [[keys.command]]
-key = "prefix+o"
-type = "shell"
-command = "AGENT=codex ~/dotfiles/herdr/agent-layout"
-description = "agent layout with codex"
-
-[[keys.command]]
 key = "prefix+p"
 type = "shell"
 command = "AGENT=pi ~/dotfiles/herdr/agent-layout"

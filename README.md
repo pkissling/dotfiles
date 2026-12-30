@@ -20,8 +20,6 @@ $ tree dotfiles
 │   └── # https://brew.sh/ - macOS package manager
 ├── claude
 │   └── # https://claude.ai - AI-powered coding agent by Anthropic
-├── codex
-│   └── # https://openai.com/codex - AI-powered coding agent by OpenAI
 ├── eza
 │   └── # https://github.com/ogham/exa - Modern replacement for ls
 ├── ghostty
@@ -37,7 +35,7 @@ $ tree dotfiles
 ├── nvim
 │   └── # https://neovim.io - Modern Vim editor
 ├── pi
-│   └── # https://pi.dev - Extensible terminal coding agent configured for Codex and Claude
+│   └── # https://pi.dev - Extensible terminal coding agent configured for Claude
 ├── ssh
 │   └── # - Secure shell configuration
 ├── starship

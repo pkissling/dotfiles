@@ -1,4 +1,4 @@
-default: agents atuin brew claude codex eza ghostty git gnupg herdr hunk mise nvim pi ssh starship vscode zed zsh
+default: agents atuin brew claude eza ghostty git gnupg herdr hunk mise nvim pi ssh starship vscode zed zsh
 
 bootstrap:
 	# ln will fail if repo was already checked out in ~/dotfiles
@@ -27,11 +27,6 @@ brew: bootstrap
 claude: bootstrap agents
 	@chmod +x claude/install.sh
 	@./claude/install.sh
-
-.PHONY: codex
-codex: bootstrap brew agents
-	@chmod +x codex/install.sh
-	@./codex/install.sh
 
 .PHONY: eza
 eza: bootstrap brew
