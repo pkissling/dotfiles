@@ -28,8 +28,6 @@ $ tree dotfiles
 │   └── # https://git-scm.com/ - Version control system
 ├── gnupg
 │   └── # https://gnupg.org - Encryption and signing tools
-├── hunk
-│   └── # https://github.com/modem-dev/hunk - Live diff review in Herdr with the hunk-review skill
 ├── mise
 │   └── # https://mise.jdx.dev - Runtime version manager
 ├── nvim
@@ -40,6 +38,8 @@ $ tree dotfiles
 │   └── # - Secure shell configuration
 ├── starship
 │   └── # https://starship.rs - Minimal, fast shell prompt
+├── tuicr
+│   └── # https://tuicr.dev - Live diff review in Herdr with the tuicr skill
 ├── vscode
 │   └── # https://code.visualstudio.com - Code editor
 ├── zed

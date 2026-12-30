@@ -3,10 +3,6 @@ set -euo pipefail
 
 agent=${AGENT:?Set AGENT to claude or pi}
 
-# herdr runs this via `/bin/sh -lc` with the server's environment, which has no
-# mise activation; put the shims first so hunk/claude resolve.
-export PATH="${HOME}/.local/share/mise/shims:${PATH}"
-
 # Always talk to the server through the client binary it was started from
 # (herdr exports HERDR_BIN_PATH to custom commands). The `herdr` on PATH may
 # be an older mise-managed build whose protocol the server rejects.
@@ -41,7 +37,7 @@ fi
 "${herdr}" tab rename "${tab}" "1 · ${agent%% *}" >/dev/null
 "${herdr}" pane run "${pane}" "${agent}"
 
-tab_run "2 · hunk" "hunk diff HEAD --watch || echo 'No git repo available'"
+tab_run "2 · tuicr" "tuicr -w || tuicr"
 tab_run "3 · nvim" nvim .
 tab_run "4 · lazygit" lazygit
 tab_new "5 · bash" >/dev/null

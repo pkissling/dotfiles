@@ -1,0 +1,7 @@
+theme = "nord-dark"
+diff_view = "side-by-side"
+scroll_offset = 5
+advance_on_reviewed = true
+diff_watch_interval_ms = 1000
+no_update_check = true
+wrap = true

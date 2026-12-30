@@ -46,7 +46,7 @@
     fuzzy-diff = !bash -c 'source $HOME/.git_functions && git-fuzzy-diff'
 
 [core]
-	pager = hunk pager
+	pager = delta
     excludesfile = ~/.gitignore_global
 
 [credential "https://dev.azure.com"]
