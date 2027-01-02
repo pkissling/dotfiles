@@ -15,6 +15,17 @@ diskstation() { reachable diskstation; just --justfile "$coding/home-network-uti
 # drops escape sequences, overwritten progress output and blank lines, which would garble the view
 clean() { perl -ne 'BEGIN { $| = 1 } s/\e\[[0-?]*[ -\/]*[@-~]|\e\].*?(\a|\e\\)|\e.//g; s/\r+$//; s/.*\r//; print if /\S/'; }
 succeeded() { [ "$(tail -n 1 "$1" 2>/dev/null)" = '✔ done' ]; }
+failed() { tail -n 1 "$1" 2>/dev/null | grep -q '^✘ failed'; }
+
+# the failing step and its errors, without the follow-up noise of the tools wrapping it
+errors() {
+  awk '
+    /^(\+|TASK \[)/ { step = $0; n = 0; next }
+    / WARN |ERROR (Version:|Run with)|^make(\[[0-9]+\])?: |^error: recipe / { next }
+    tolower($0) ~ /(^|[^a-z])(error|fatal)([^a-z]|$)|✗/ { found[++n] = $0 }
+    END { if (n) { if (step) print step; for (i = 1; i <= n && i <= 3; i++) print found[i] } }
+  ' "$1" | grep . || tail -n 5 "$1" | sed '$d'
+}
 
 view() {
   for job in "${names[@]}"; do
@@ -23,8 +34,12 @@ view() {
     total=$(cat "$log.last" 2>/dev/null | wc -l)
     percent=$(( total ? $(wc -l < "$log") * 100 / total : 0 ))
     if succeeded "$log"; then percent=100; elif (( percent > 99 )); then percent=99; fi
-    printf '\e[1;34m%-12s %s %3d%%\e[0m\n' "$job" "${bar:20 - percent / 5:20}" "$percent"
-    tail -n 5 "$log" | awk '{ print "  " $0 } END { while (NR++ < 5) print "" }'
+    color=34 status=$(printf '%3d%%' "$percent") lines=$(tail -n 5 "$log")
+    if failed "$log"; then
+      color=31 status='✘ failed' lines=$(errors "$log"; echo "full log: $log")
+    fi
+    printf '\e[1;%dm%-12s %s %s\e[0m\n' "$color" "$job" "${bar:20 - percent / 5:20}" "$status"
+    awk '{ print "  " substr($0, 1, 200) } END { while (NR++ < 5) print "" }' <<< "$lines"
   done
 }
 
@@ -47,4 +62,6 @@ while [ -n "$(jobs -r)" ]; do
   previous=$frame
   sleep 0.2
 done
-! tail -qn 1 "$logs"/*.log | grep -q '^✘ failed'
+for job in "${names[@]}"; do
+  if failed "$logs/$job.log"; then exit 1; fi
+done
